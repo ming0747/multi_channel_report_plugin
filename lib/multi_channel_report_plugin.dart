@@ -271,7 +271,11 @@ class ReportUtil {
       } else if (Platform.isIOS) {
         oaid = "";
       } else if (isHarmonyOS) {
-        oaid = await FlutterUdid.udid;
+        try {
+          oaid = await FlutterUdid.udid;
+        } catch(e) {
+          oaid = '';
+        }
       }
       _oaid = oaid;
     }
@@ -279,7 +283,7 @@ class ReportUtil {
   }
 
   static Future<String> _getDeviceModel() async {
-    if (_deviceModel.isEmpty) {
+    if (_deviceModel.isEmpty) {git
       String deviceModel = "";
       if (Platform.isAndroid) {
         AndroidDeviceInfo deviceInfo = await DeviceInfoPlugin().androidInfo;
