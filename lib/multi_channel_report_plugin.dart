@@ -283,7 +283,7 @@ class ReportUtil {
   }
 
   static Future<String> _getDeviceModel() async {
-    if (_deviceModel.isEmpty) {git
+    if (_deviceModel.isEmpty) {
       String deviceModel = "";
       if (Platform.isAndroid) {
         AndroidDeviceInfo deviceInfo = await DeviceInfoPlugin().androidInfo;
