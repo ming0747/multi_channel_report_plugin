@@ -84,17 +84,22 @@ class ReportUtil {
     }
 
     _getOsName();
+
+    final fields = <Future<String>>[
+      _getUdid(),
+      _getAndroidId(),
+      _getOdid(),
+      _getIdfa(),
+      _getIdfv(),
+      _getOaid(),
+      _getDeviceModel(),
+      _getUserAgent(),
+    ];
+    // 鸿蒙各字段独立兜底，读取失败时保留默认空值或已有缓存。
     await Future.wait(
-      <Future<void>>[
-        _getUdid(),
-        _getAndroidId(),
-        _getOdid(),
-        _getIdfa(),
-        _getIdfv(),
-        _getOaid(),
-        _getDeviceModel(),
-        _getUserAgent(),
-      ]
+      isHarmonyOS
+          ? fields.map((field) => field.catchError((Object _) => ''))
+          : fields,
     );
     requestReport(event, _ztReportBaseUrl);
     requestReport(event, _myReportBaseUrl);
