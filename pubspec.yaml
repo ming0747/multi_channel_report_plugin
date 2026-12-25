@@ -1,6 +1,6 @@
 name: multi_channel_report_plugin
 description: Flutter multi-channel attribution reporting for Android, iOS and OpenHarmony.
-version: 0.0.1
+version: 1.0.0
 publish_to: none
 
 environment:
@@ -27,3 +27,7 @@ dependencies:
     git:
       url: https://gitcode.com/CPF-Flutter/fluttertpc_flutter_udid.git
       ref: 4.1.1-ohos-1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

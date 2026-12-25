@@ -10,6 +10,10 @@ import 'package:fk_user_agent/fk_user_agent.dart';
 import 'package:fk_user_agent_ohos/fk_user_agent_ohos.dart';
 import 'package:flutter_udid/flutter_udid.dart';
 
+import 'src/channel_util.dart';
+
+export 'src/channel_util.dart' show ChannelType, ChannelUtil;
+
 enum ReportEvent { activation, register, pay }
 
 // 上报工具
@@ -40,19 +44,23 @@ class ReportUtil {
   static String _payMethod   = '';
   static String _productType = '';
 
-  static bool get isHarmonyOS => Platform.operatingSystem == 'ohos';
+  static bool get isHarmonyOS => ChannelUtil.isHarmonyOS;
 
+  /// 手动指定的 [channelName] 优先。省略时自动识别，默认或未知渠道
+  /// 使用 [fallbackChannelName]，传 null 可保留实际渠道名。
   static Future setParams({
     required String ztReportBaseUrl,
     required String myReportBaseUrl,
     required String appid,
-    required String channelName,
     required String versionName,
+    String? channelName,
+    String? fallbackChannelName = defaultReportChannel,
   }) async {
     _ztReportBaseUrl = ztReportBaseUrl;
     _myReportBaseUrl = myReportBaseUrl;
     _versionName = versionName;
-    _channelName = channelName;
+    _channelName = channelName ??
+        ChannelUtil.reportName(fallback: fallbackChannelName);
     _appid = appid;
   }
 
